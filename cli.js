@@ -10,7 +10,7 @@ if (args.includes('--help') || args.includes('-h')) {
 const format = args.includes('--format') && args[args.indexOf('--format') + 1] === 'json' ? 'json' : 'md';
 const strict = args.includes('--strict');
 const target = args.find(a => !a.startsWith('-') && a !== 'json') || '-';
-const text = target === '-' ? readFileSync(0, 'utf8') : existsSync(target) ? readFileSync(target, 'utf8') : '';
+const text = target === '-' ? readFileSync(0, 'utf8') : (existsSync(target) ? readFileSync(target, 'utf8') : '');
 const report = parseDiff(text);
 console.log(format === 'json' ? renderJson(report) : renderMarkdown(report));
-process.exit(strict && report.level === 'high' ? 1 : 0);
+process.exit(strict && report && report.level === 'high' ? 1 : 0);
