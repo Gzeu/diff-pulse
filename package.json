@@ -1,0 +1,14 @@
+{
+  "name": "diff-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Structured unified-diff analyzer for fast, safer code review.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
